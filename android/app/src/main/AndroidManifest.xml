@@ -68,7 +68,7 @@
         <data
             android:scheme="https"
             android:host="learner.viliyo.com"
-            android:pathPrefix="/live/" />
+             />
     </intent-filter>
 
         </activity>

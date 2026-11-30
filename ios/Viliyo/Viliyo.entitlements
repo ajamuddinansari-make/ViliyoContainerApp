@@ -5,6 +5,8 @@
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:learner.viliyo.com</string>
+		<string>applinks:delivery.viliyo.com</string>
+		<string>applinks:learner.viliyo.com?mode=developer</string>
 	</array>
 </dict>
 </plist>

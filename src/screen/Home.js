@@ -142,6 +142,42 @@ const Home = () => {
   };
 }, []);
 
+// useEffect(() => {
+//   const openLink = url => {
+//     if (!url || !url.includes('learner.viliyo.com')) return;
+//     console.log('[Deep Link]', url);
+//     setCurrentUrl(getFinalUrl(url));
+//   };
+
+//   // App band tha aur link se khula
+//   Linking.getInitialURL().then(url => openLink(url));
+
+//   // App already chal raha tha
+//   const sub = Linking.addEventListener('url', ({ url }) => openLink(url));
+
+//   return () => sub.remove();
+// }, []);
+
+
+useEffect(() => {
+  const openLink = url => {
+    if (!url || !url.includes('learner.viliyo.com')) return;
+    const finalUrl = getFinalUrl(url);
+    setCurrentUrl(prev => {
+      if (prev === finalUrl) {
+        webViewRef.current?.injectJavaScript(
+          `window.location.href = ${JSON.stringify(finalUrl)}; true;`,
+        );
+      }
+      return finalUrl;
+    });
+  };
+
+  Linking.getInitialURL().then(openLink);
+  const sub = Linking.addEventListener('url', ({ url }) => openLink(url));
+  return () => sub.remove();
+}, []);
+
   const handleConfirmLeave = () => {
     setShowLeaveModal(false);
 
