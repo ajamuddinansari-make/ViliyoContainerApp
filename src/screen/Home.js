@@ -437,6 +437,17 @@ useEffect(() => {
       return false;
     }
 
+    if (url.startsWith('mailto:')) {
+      console.log('[MAILTO detected]', url);
+
+      Linking.openURL(url).catch(err => {
+        console.error('Failed to open mail app:', err);
+        Alert.alert('Error', 'No mail app is set up on this device');
+      });
+
+      return false;
+    }
+
     if (url.startsWith('about:blank')) return true;
 
     // PDFs: open through the Google Docs viewer on iOS (it renders reliably
